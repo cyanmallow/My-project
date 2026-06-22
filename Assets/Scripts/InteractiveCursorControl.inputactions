@@ -1,0 +1,55 @@
+{
+    "version": 1,
+    "name": "InteractiveCursorControl",
+    "maps": [
+        {
+            "name": "Mouse",
+            "id": "d5c02fc5-f3c3-4b4f-a1cc-5cf2b19856a9",
+            "actions": [
+                {
+                    "name": "Click",
+                    "type": "Button",
+                    "id": "f095d6e0-2592-4d67-9106-06cce64c2794",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Position",
+                    "type": "PassThrough",
+                    "id": "e3e62eed-aad6-4894-ad58-c33d2062e51d",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "86fe9dd7-ff77-48e9-ba23-9af711cf602c",
+                    "path": "<Mouse>/leftButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Click",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "a03c5fcc-73e3-4b8b-8c6e-50dd28fe2bdd",
+                    "path": "<Mouse>/position",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Position",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}

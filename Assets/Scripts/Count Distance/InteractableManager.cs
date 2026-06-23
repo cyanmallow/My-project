@@ -53,6 +53,7 @@ public class InteractableManager : MonoBehaviour
             // You can use this screen position for various purposes, such as UI interactions or debugging
             // Example: Log the screen position of each child
             Vector3 screenPos = mainCamera.WorldToScreenPoint(child.position);
+            child.localScale = Vector3.one * 100;
             Debug.Log($"Child: {child.name}, Screen Position: {screenPos}");
         }
     }

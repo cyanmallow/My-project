@@ -1,21 +1,20 @@
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
-public class CursorController : MonoBehaviour
+public class RaycastCursorController : MonoBehaviour
 {
     private InteractiveCursorControl controls;
-    [SerializeField] private InteractableManager interactableManager;
+    //[SerializeField] private InteractableManager interactableManager;
     [SerializeField] Texture2D interactiveCursorTexture;
 
-    private Cursor interactiveCursor;
+    private readonly Cursor interactiveCursor;
     [SerializeField] private Transform newSelectionTransform;
     [SerializeField] private Transform currentSelectionTransform;
 
     public static Action MakeCursorDefault;
     public static Action MakeCursorInteractive;
     private bool isCursorInteractive = false;
-
-    public float DistanceThreshold;
 
     private void Awake()
     {
@@ -37,7 +36,7 @@ public class CursorController : MonoBehaviour
         {
             IInteractable interactable =
                 newSelectionTransform.gameObject.GetComponent<IInteractable>();
-            if (interactable != null) { interactable.OnClickAction(); }
+            interactable?.OnClickAction();
             newSelectionTransform = null;
         }
     }
@@ -56,37 +55,32 @@ public class CursorController : MonoBehaviour
     {
         controls.Disable();
     }
-    void Start()
-    {
-        
-    }
 
     void Update()
     {
-        FindInteractableWithinDistanceThreshold();
+        FindInteractable();
     }
 
-    private void FindInteractableWithinDistanceThreshold()
+    private void FindInteractable()
     {
         newSelectionTransform = null;
-
-        // Loop through all interactables and find the one closest to the cursor within the distance threshold
-        // Assuming the cursor's position is represented by the transform of this GameObject
-        // You can also use the screen position of the cursor if needed, but here we are using world position for simplicity
-
-        foreach (Transform interactable in interactableManager.Interactables)
+        // change below to raycast from the mouse position to the world
+        // and check if it hits an interactable
+        Vector2 mousePos = Mouse.current.position.ReadValue();
+        Ray ray = Camera.main.ScreenPointToRay(mousePos);
+        if (Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity))
         {
-            float distance = Vector3.Distance(transform.position, interactable.position);
-            if (distance <= DistanceThreshold)
+            if (hit.transform.TryGetComponent(out IInteractable interactable))
             {
-                newSelectionTransform = interactable;
-                if (isCursorInteractive == false)
+                Debug.DrawRay(transform.position, transform.TransformDirection(Vector3.forward) * hit.distance, Color.yellow);
+                newSelectionTransform = hit.transform;
+                if (!isCursorInteractive)
                 {
                     InteractiveCursorTexture();
                 }
-                break;
             }
         }
+
         if (currentSelectionTransform != newSelectionTransform)
         {
             currentSelectionTransform = newSelectionTransform;
@@ -100,6 +94,7 @@ public class CursorController : MonoBehaviour
     private void InteractiveCursorTexture()
     {
         isCursorInteractive = true;
+        // z doesnt matter since the cursor is a 2D texture
         Vector2 hotspot = new Vector2(interactiveCursorTexture.width / 2, 0);
         Cursor.SetCursor(interactiveCursorTexture, hotspot, CursorMode.Auto);
     }

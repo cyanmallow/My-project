@@ -14,16 +14,15 @@ public class CameraZoom : MonoBehaviour
 
     [Header("Zoom Settings")]
     [SerializeField]
-    private float targetOrthographicSize = 30f;
+    private float targetOrthographicSize = 3f;
     private float ogOrthographicSize;
     private float currentTargetOrthographicSize;
     private float orthographicSizeVelocity = 0f;
 
     [Header("Dolly Settings")]
+    private Vector3 offset; 
     private Vector3 targetPosition;
     private Vector3 ogPosition;
-    [SerializeField]
-    private Vector3 offset;
     private Vector3 velocity = Vector3.zero;
 
     private void Start()
